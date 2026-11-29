@@ -574,7 +574,7 @@ class MainActivity : AppCompatActivity() {
         val url = currentTab?.url ?: return
         if (url.isEmpty()) return
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.primaryClip = ClipData.newPlainText("url", url)
+        clipboard.setPrimaryClip(ClipData.newPlainText("url", url))
         Toast.makeText(this, R.string.url_copied, Toast.LENGTH_SHORT).show()
     }
 
