@@ -107,8 +107,10 @@ Kotlin + Android WebView, paket adı `com.glasya.browser`.
 - Tüm `R.*` referansları (string/drawable/color/dimen/id/layout/menu/xml)
   ve view-binding alanları, tanımlı kaynaklarla çapraz kontrol edildi — eksik yok.
 - `android:src` / `android:tint` ve layer-list girintisi yok.
-- **Gradle derlemesi bu makinede yapılamadı: Android SDK ve Java kurulu değil.**
-  İlk derleme GitHub Actions'ta doğrulanmalı.
+- **Gradle derlemesi bu makinede yapılamadı: Java localhost TCP sandbox
+  tarafından engelleniyor (Gradle daemon bağlanamıyor).** Ancak yerel
+  kotlinc 1.9.24 + aapt2 (compile/link) doğrulaması temiz geçti; tam
+  derleme GitHub Actions'ta doğrulanmalı.
 - Cihazda test edilmedi; APK kurulunca test listesi (Aşama 1'dekine ek):
   1. Sekme sayacına dokun → dialog açılır, yeni sekme açılır, kapatılır.
   2. Yıldızla yer imi ekle → menüden Yer imleri → aç/düzenle/sil.
@@ -118,3 +120,41 @@ Kotlin + Android WebView, paket adı `com.glasya.browser`.
   6. Ayarlar → tema değiştir, arama motoru DuckDuckGo yap, yazı boyutunu büyüt,
      masaüstü sitesini aç → hepsi yürürlüğe girer.
   7. Kısayola uzun bas → düzenle/sil; + ile yeni kısayol ekle.
+
+## Aşama 5 — Arayüz yenileme (2026-11-29, yalnızca görsel)
+
+Hiçbir özellik eklenmedi ya da kaldırılmadı; yalnızca tasarım yenilendi.
+Kotlin kodu hiç değişmedi — tüm view ID'leri, menü öğeleri ve string
+anahtarları aynı kaldı.
+
+- **Ana ekran:** Adres çubuğu kahraman öğe — kilit + adres + yer imi +
+  yenile + git, tek cam hap içinde; uzun adresler kısaltmalı (ellipsize).
+  Gezinme altta cam çubukta: geri / ileri / ana sayfa / durdur /
+  sekme sayısı / menü. Alt çubuk 8dp boşlukla sistem gezinme alanıyla
+  çakışmaz. Gizli mod rozeti adres çubuğunun altında, kapalıyken yer
+  kaplamaz.
+- **Ana sayfa:** Koyu disk üstünde cam küre logo, büyük arama hapı
+  (simge + metin), eşit boyutlu kısayol kartları (56dp), sade bölüm
+  başlıkları (13sp, soluk). "+ Kısayol ekle" metnindeki "+" kaldırıldı.
+- **İkonlar:** Tutarlı çizgi seti — 24dp viewport, 2dp çizgi kalınlığı,
+  yuvarlak uçlar, `app:srcCompat` + `app:tint`. Geri/ileri (köşeli),
+  yenile, durdur, ana sayfa, menü, arama, kapat, yer imi, sekmeler,
+  geçmiş, indirme, paylaşım, ayarlar, artı, ay (gizli), kopyala,
+  masaüstü — hepsi çizgi stilinde. Yer imi yıldızı dolu vurgu rengi
+  (açıkken), kilit/uyarı kodla renklendirilen beyaz dolgular.
+  Emoji, metin karakteri veya Unicode simgesi kullanılmadı.
+- **Diğer ekranlar:** Ayarlar cam kartlı bölümlere ayrıldı; sekme
+  dialogu kart satırlar + birincil (vurgu) ve gizli (mor) eylem tuşları;
+  liste ekranları 22sp başlık + cam arama hapı; düzenleme dialogu
+  cam hap alanlar. Açık/koyu tema aynı kalitede (iki renk seti de
+  güncellendi); gizli mod mor vurgu, aşırı koyu değil.
+- **Teknik:** Yeni bağımlılık yok (yalnızca appcompat 1.3.1 +
+  core-ktx 1.3.2). Tek şekil gradient drawable'lar, layer-list
+  girintisi yok. Dokunma hedefleri 48dp. `android:progressTint` ve
+  `navigationBarColor` yalnızca API 21+ cihazda etkili olur,
+  eskilerde yok sayılır.
+- **Yerel doğrulama:** Tüm XML well-formed; `R.*` ve binding
+  referansları çapraz kontrol edildi (eksik yok); aapt2 compile +
+  link temiz (710 KB APK iskeleti, yeni kaynaklar içinde);
+  kotlinc 1.9.24 ile 0 hata (yalnızca eski uyarılar). Tam
+  `gradle assembleDebug` GitHub Actions'ta doğrulanmalı.

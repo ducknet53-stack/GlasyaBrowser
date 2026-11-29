@@ -1,56 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Sekme değiştirici: kart satırlar + net eylem tuşları.
+     Liste yüksekliği küçük ekranlarda taşmaması için 240dp tutuldu.
+     Tüm ID'ler ve view tipleri eskisiyle aynı — Kotlin kodu değişmedi. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="20dp">
 
     <TextView
         android:id="@+id/tabsModeText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textColor="@color/text_primary"
-        android:textSize="17sp"
+        android:textSize="18sp"
         android:textStyle="bold" />
 
     <ListView
         android:id="@+id/tabsList"
         android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:layout_marginTop="8dp"
-        android:divider="@color/glass_stroke"
-        android:dividerHeight="1dp" />
+        android:layout_height="240dp"
+        android:layout_marginTop="12dp"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0dp" />
 
     <Button
         android:id="@+id/btnTabsMode"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/glass_button"
         android:textColor="@color/text_primary" />
 
     <Button
         android:id="@+id/btnTabsNew"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/glass_button"
+        android:background="@drawable/glass_button_primary"
         android:text="@string/new_tab"
-        android:textColor="@color/text_primary" />
+        android:textColor="#FFFFFF" />
 
     <Button
         android:id="@+id/btnTabsNewIncognito"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/glass_button"
+        android:background="@drawable/glass_button_incognito"
         android:text="@string/new_incognito_tab"
-        android:textColor="@color/text_primary" />
+        android:textColor="#FFFFFF" />
 
     <Button
         android:id="@+id/btnTabsCloseAll"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
         android:layout_marginTop="8dp"
         android:background="@drawable/glass_button"
         android:text="@string/close_all_tabs"

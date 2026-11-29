@@ -96,6 +96,8 @@ class MainActivity : AppCompatActivity() {
         if (incognitoMode) incognitoTabs else normalTabs
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Splash temasından normal temaya dön (super.onCreate öncesi).
+        setTheme(R.style.Theme_GlasyaBrowser)
         settings = SettingsStore(this)
         settings.applySavedTheme()
         appliedTheme = settings.theme

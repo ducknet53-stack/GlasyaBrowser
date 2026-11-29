@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ayarlar: bölümler cam kartlarda, aynı tasarım dili.
+     Tüm ID'ler ve view tipleri eskisiyle aynı — Kotlin kodu değişmedi. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -8,184 +10,233 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/settings_title"
             android:textColor="@color/text_primary"
-            android:textSize="20sp"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/theme_title"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/themeGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="vertical">
-
-            <RadioButton
-                android:id="@+id/themeSystem"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_system"
-                android:textColor="@color/text_primary" />
-
-            <RadioButton
-                android:id="@+id/themeLight"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_light"
-                android:textColor="@color/text_primary" />
-
-            <RadioButton
-                android:id="@+id/themeDark"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_dark"
-                android:textColor="@color/text_primary" />
-
-        </RadioGroup>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/search_engine_title"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/engineGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="vertical">
-
-            <RadioButton
-                android:id="@+id/engineGoogle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Google"
-                android:textColor="@color/text_primary" />
-
-            <RadioButton
-                android:id="@+id/engineDuckDuckGo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="DuckDuckGo"
-                android:textColor="@color/text_primary" />
-
-            <RadioButton
-                android:id="@+id/engineBing"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Bing"
-                android:textColor="@color/text_primary" />
-
-        </RadioGroup>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/text_size_title"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/textSizeLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/text_muted" />
-
-        <SeekBar
-            android:id="@+id/textSizeBar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="150" />
-
-        <CheckBox
-            android:id="@+id/desktopCheck"
+        <!-- Tema -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/desktop_site"
-            android:textColor="@color/text_primary" />
+            android:background="@drawable/glass_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/theme_title"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/themeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/themeSystem"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/theme_system"
+                    android:textColor="@color/text_primary" />
+
+                <RadioButton
+                    android:id="@+id/themeLight"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/theme_light"
+                    android:textColor="@color/text_primary" />
+
+                <RadioButton
+                    android:id="@+id/themeDark"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/theme_dark"
+                    android:textColor="@color/text_primary" />
+
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Arama motoru -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/privacy_title"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="12dp"
+            android:background="@drawable/glass_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <Button
-            android:id="@+id/btnClearHistory"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/search_engine_title"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/engineGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/engineGoogle"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Google"
+                    android:textColor="@color/text_primary" />
+
+                <RadioButton
+                    android:id="@+id/engineDuckDuckGo"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="DuckDuckGo"
+                    android:textColor="@color/text_primary" />
+
+                <RadioButton
+                    android:id="@+id/engineBing"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Bing"
+                    android:textColor="@color/text_primary" />
+
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Yazı boyutu ve masaüstü sitesi -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/glass_button"
-            android:text="@string/clear_history"
-            android:textColor="@color/text_primary" />
-
-        <Button
-            android:id="@+id/btnClearCookies"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/glass_button"
-            android:text="@string/clear_cookies"
-            android:textColor="@color/text_primary" />
-
-        <Button
-            android:id="@+id/btnClearCache"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/glass_button"
-            android:text="@string/clear_cache"
-            android:textColor="@color/text_primary" />
-
-        <Button
-            android:id="@+id/btnClearSiteData"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/glass_button"
-            android:text="@string/clear_site_data"
-            android:textColor="@color/text_primary" />
-
-        <TextView
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/about_title"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="12dp"
+            android:background="@drawable/glass_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <TextView
-            android:id="@+id/aboutText"
-            android:layout_width="wrap_content"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_size_title"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textSizeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_primary" />
+
+            <SeekBar
+                android:id="@+id/textSizeBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:max="150" />
+
+            <CheckBox
+                android:id="@+id/desktopCheck"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/desktop_site"
+                android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Gizlilik ve veriler -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/text_muted" />
+            android:layout_marginTop="12dp"
+            android:background="@drawable/glass_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/privacy_title"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnClearHistory"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_button"
+                android:text="@string/clear_history"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/btnClearCookies"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/glass_button"
+                android:text="@string/clear_cookies"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/btnClearCache"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/glass_button"
+                android:text="@string/clear_cache"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/btnClearSiteData"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/glass_button"
+                android:text="@string/clear_site_data"
+                android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Hakkında -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/glass_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/about_title"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/aboutText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_primary" />
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

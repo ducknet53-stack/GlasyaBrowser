@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gizli sekme eylem tuşu: mor dolgu, üstünde beyaz yazı kullanılır.
+     Gizli mod normal moddan belli olur ama aşırı koyu değildir. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/incognito_bg" />
+    <corners android:radius="14dp" />
+</shape>

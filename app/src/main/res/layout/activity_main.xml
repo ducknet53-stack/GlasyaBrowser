@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ana tarayıcı ekranı: üstte kahraman adres çubuğu, altta cam gezinme çubuğu.
+     Tüm ID'ler ve view tipleri eskisiyle aynı — Kotlin kodu değişmedi. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,21 +8,27 @@
     android:background="@color/window_background"
     android:orientation="vertical">
 
-    <!-- Liquid Glass adres çubuğu -->
+    <!-- Liquid Glass adres çubuğu: kilit + adres + yer imi + yenile + git -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="4dp"
         android:background="@drawable/glass_bar"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="6dp">
+        android:paddingStart="6dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="4dp">
 
         <ImageView
             android:id="@+id/lockIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginStart="4dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="6dp"
             android:contentDescription="@string/secure_connection"
             app:srcCompat="@drawable/ic_lock" />
 
@@ -28,14 +36,14 @@
             android:id="@+id/addressBar"
             android:layout_width="0dp"
             android:layout_height="@dimen/address_height"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:background="@drawable/glass_search"
+            android:background="@android:color/transparent"
+            android:ellipsize="end"
             android:hint="@string/address_hint"
             android:imeOptions="actionGo"
             android:inputType="textUri"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:paddingEnd="8dp"
             android:singleLine="true"
             android:textColor="@color/text_primary"
             android:textColorHint="@color/text_muted"
@@ -47,65 +55,7 @@
             android:layout_height="@dimen/toolbar_button"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/bookmark"
-            app:srcCompat="@drawable/ic_star_outline"
-            app:tint="@color/icon_tint" />
-
-        <Button
-            android:id="@+id/btnTabs"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/glass_button"
-            android:contentDescription="@string/tabs"
-            android:text="1"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp" />
-
-        <ImageButton
-            android:id="@+id/btnMenu"
-            android:layout_width="@dimen/toolbar_button"
-            android:layout_height="@dimen/toolbar_button"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/menu"
-            app:srcCompat="@drawable/ic_menu"
-            app:tint="@color/icon_tint" />
-
-    </LinearLayout>
-
-    <!-- Gezinti satırı -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageButton
-            android:id="@+id/btnHome"
-            android:layout_width="@dimen/toolbar_button"
-            android:layout_height="@dimen/toolbar_button"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/home"
-            app:srcCompat="@drawable/ic_home"
-            app:tint="@color/icon_tint" />
-
-        <ImageButton
-            android:id="@+id/btnBack"
-            android:layout_width="@dimen/toolbar_button"
-            android:layout_height="@dimen/toolbar_button"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/back"
-            app:srcCompat="@drawable/ic_back"
-            app:tint="@color/icon_tint" />
-
-        <ImageButton
-            android:id="@+id/btnForward"
-            android:layout_width="@dimen/toolbar_button"
-            android:layout_height="@dimen/toolbar_button"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/forward"
-            app:srcCompat="@drawable/ic_forward"
-            app:tint="@color/icon_tint" />
+            app:srcCompat="@drawable/ic_star_outline" />
 
         <ImageButton
             android:id="@+id/btnRefresh"
@@ -117,15 +67,6 @@
             app:tint="@color/icon_tint" />
 
         <ImageButton
-            android:id="@+id/btnStop"
-            android:layout_width="@dimen/toolbar_button"
-            android:layout_height="@dimen/toolbar_button"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/stop"
-            app:srcCompat="@drawable/ic_stop"
-            app:tint="@color/icon_tint" />
-
-        <ImageButton
             android:id="@+id/btnGo"
             android:layout_width="@dimen/toolbar_button"
             android:layout_height="@dimen/toolbar_button"
@@ -134,11 +75,19 @@
             app:srcCompat="@drawable/ic_search"
             app:tint="@color/icon_tint" />
 
+    </LinearLayout>
+
+    <!-- Gizli mod rozeti: yalnızca gizli sekmede görünür, kapalıyken yer kaplamaz -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:orientation="horizontal">
+
         <TextView
             android:id="@+id/incognitoBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
             android:background="@drawable/glass_incognito"
             android:paddingStart="10dp"
             android:paddingTop="4dp"
@@ -155,8 +104,9 @@
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="4dp"
         android:max="100"
+        android:progressTint="@color/accent"
         android:visibility="gone" />
 
     <FrameLayout
@@ -181,12 +131,25 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:paddingStart="24dp"
+                android:paddingTop="32dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="24dp">
+
+                <ImageView
+                    android:layout_width="132dp"
+                    android:layout_height="132dp"
+                    android:layout_gravity="center_horizontal"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/glasya_logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
                     android:text="@string/logo_name"
                     android:textColor="@color/accent"
                     android:textSize="@dimen/logo_text"
@@ -196,47 +159,68 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginBottom="28dp"
+                    android:layout_marginBottom="32dp"
                     android:text="@string/logo_sub"
                     android:textColor="@color/text_muted"
-                    android:textSize="18sp" />
+                    android:textSize="15sp" />
 
-                <EditText
-                    android:id="@+id/homeSearch"
+                <!-- Büyük arama alanı: simge + metin, tek cam hap -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/address_height"
                     android:background="@drawable/glass_search"
-                    android:hint="@string/search_hint"
-                    android:imeOptions="actionGo"
-                    android:inputType="text"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:singleLine="true"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_muted"
-                    android:textSize="16sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_size"
+                        android:layout_height="@dimen/icon_size"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@string/search_hint"
+                        app:srcCompat="@drawable/ic_search"
+                        app:tint="@color/icon_tint" />
+
+                    <EditText
+                        android:id="@+id/homeSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/search_hint"
+                        android:imeOptions="actionGo"
+                        android:inputType="text"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:singleLine="true"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="16sp" />
+
+                </LinearLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="28dp"
                     android:text="@string/shortcuts_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:id="@+id/shortcutContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:orientation="vertical" />
 
                 <Button
                     android:id="@+id/btnAddShortcut"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="12dp"
                     android:background="@drawable/glass_button"
                     android:text="@string/add_shortcut"
                     android:textColor="@color/text_primary" />
@@ -244,38 +228,116 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="28dp"
                     android:text="@string/recent_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:id="@+id/recentContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:orientation="vertical" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="28dp"
                     android:text="@string/bookmarks_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:id="@+id/bookmarkContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:orientation="vertical" />
 
             </LinearLayout>
         </ScrollView>
 
     </FrameLayout>
+
+    <!-- Alt gezinme çubuğu: geri / ileri / ana sayfa / durdur / sekmeler / menü.
+         Sistem gezinme alanıyla çakışmaması için alt kenarda 8dp boşluk var. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_bar_height"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/glass_bottom_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toolbar_button"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            app:srcCompat="@drawable/ic_back"
+            app:tint="@color/icon_tint" />
+
+        <ImageButton
+            android:id="@+id/btnForward"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toolbar_button"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/forward"
+            app:srcCompat="@drawable/ic_forward"
+            app:tint="@color/icon_tint" />
+
+        <ImageButton
+            android:id="@+id/btnHome"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toolbar_button"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/home"
+            app:srcCompat="@drawable/ic_home"
+            app:tint="@color/icon_tint" />
+
+        <ImageButton
+            android:id="@+id/btnStop"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toolbar_button"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/stop"
+            app:srcCompat="@drawable/ic_stop"
+            app:tint="@color/icon_tint" />
+
+        <Button
+            android:id="@+id/btnTabs"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toolbar_button"
+            android:layout_weight="1"
+            android:background="@drawable/glass_tab_count"
+            android:contentDescription="@string/tabs"
+            android:text="1"
+            android:textColor="@color/accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toolbar_button"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/menu"
+            app:srcCompat="@drawable/ic_menu"
+            app:tint="@color/icon_tint" />
+
+    </LinearLayout>
 
 </LinearLayout>

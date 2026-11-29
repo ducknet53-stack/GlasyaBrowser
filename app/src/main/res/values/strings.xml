@@ -22,7 +22,7 @@
     <string name="shortcut_github">GitHub</string>
     <string name="shortcuts_title">Kısayollar</string>
     <string name="recent_title">Son ziyaretler</string>
-    <string name="add_shortcut">+ Kısayol ekle</string>
+    <string name="add_shortcut">Kısayol ekle</string>
     <string name="edit_shortcut">Kısayolu düzenle</string>
     <string name="no_recent">Henüz ziyaret yok.</string>
     <string name="no_bookmarks">Henüz yer imi yok. Sayfadayken yıldız simgesine dokunun.</string>

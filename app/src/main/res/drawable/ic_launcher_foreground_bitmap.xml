@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uyarlanabilir simge (API 26+) ön planı: gerçek Glasya logosu.
+     PNG 432x432 (108dp @xxxhdpi), logo ortada 264px (66dp güvenli bölge),
+     kenarlarda saydam boşluk; arka plan rengi logonun koyu lacivertiyle aynı. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_foreground_bitmap"
+    android:gravity="center" />

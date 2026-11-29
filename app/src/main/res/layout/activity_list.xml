@@ -1,24 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Yer imleri / geçmiş / indirmeler listesi (paylaşılan layout).
+     Tüm ID'ler ve view tipleri eskisiyle aynı — Kotlin kodu değişmedi. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/window_background"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:paddingStart="16dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="16dp">
 
     <TextView
         android:id="@+id/listTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textColor="@color/text_primary"
-        android:textSize="20sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
     <EditText
         android:id="@+id/searchBox"
         android:layout_width="match_parent"
         android:layout_height="@dimen/address_height"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/glass_search"
         android:hint="@string/search_in_list"
         android:inputType="text"
@@ -34,9 +39,9 @@
         android:id="@+id/listView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
-        android:divider="@color/glass_stroke"
+        android:divider="@color/divider"
         android:dividerHeight="1dp" />
 
     <TextView
@@ -44,15 +49,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:padding="24dp"
+        android:padding="32dp"
         android:textColor="@color/text_muted"
+        android:textSize="15sp"
         android:visibility="gone" />
 
     <Button
         android:id="@+id/btnClearAll"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/glass_button"
         android:textColor="@color/text_primary"
         android:visibility="gone" />

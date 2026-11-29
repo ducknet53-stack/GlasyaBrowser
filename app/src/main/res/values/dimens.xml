@@ -1,6 +1,14 @@
 <resources>
-    <dimen name="toolbar_button">40dp</dimen>
-    <dimen name="address_height">44dp</dimen>
-    <dimen name="logo_text">44sp</dimen>
-    <dimen name="shortcut_height">48dp</dimen>
+    <!-- Dokunma hedefleri en az 48dp: küçük ekranda da rahat dokunuş. -->
+    <dimen name="toolbar_button">48dp</dimen>
+    <dimen name="address_height">48dp</dimen>
+    <dimen name="logo_text">40sp</dimen>
+    <dimen name="shortcut_height">56dp</dimen>
+    <dimen name="bottom_bar_height">56dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="space_small">8dp</dimen>
+    <dimen name="space_medium">12dp</dimen>
+    <dimen name="space_large">16dp</dimen>
+    <dimen name="space_xlarge">24dp</dimen>
 </resources>

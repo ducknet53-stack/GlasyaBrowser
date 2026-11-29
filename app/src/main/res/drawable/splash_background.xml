@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Açılış ekranı (API 16 uyumlu klasik splash):
+     katmanlı arka plan, logonun kenar rengiyle aynı koyu lacivert zemin
+     (#010010) ve ortada gerçek logo. Logo esnetilmez/kırpılmaz;
+     glasya_logo.png yoğunluğa göre ölçekli (144dp) olduğundan
+     her ekranda aynı boyutta görünür. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#010010" />
+        </shape>
+    </item>
+    <item>
+        <bitmap
+            android:src="@drawable/glasya_logo"
+            android:gravity="center" />
+    </item>
+</layer-list>

@@ -1,31 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Açılır menü: her öğe tutarlı çizgi ikon setinden bir simge taşır.
+     (PopupMenu simgeleri göstermez; simgeler menü tanımının parçasıdır.) -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/menu_new_tab"
+        android:icon="@drawable/ic_plus"
         android:title="@string/new_tab" />
     <item
         android:id="@+id/menu_new_incognito"
+        android:icon="@drawable/ic_moon"
         android:title="@string/new_incognito_tab" />
     <item
         android:id="@+id/menu_bookmarks"
+        android:icon="@drawable/ic_bookmark"
         android:title="@string/bookmarks_title" />
     <item
         android:id="@+id/menu_history"
+        android:icon="@drawable/ic_history"
         android:title="@string/history_title" />
     <item
         android:id="@+id/menu_downloads"
+        android:icon="@drawable/ic_download"
         android:title="@string/downloads_title" />
     <item
         android:id="@+id/menu_copy_url"
+        android:icon="@drawable/ic_copy"
         android:title="@string/copy_url" />
     <item
         android:id="@+id/menu_share_url"
+        android:icon="@drawable/ic_share"
         android:title="@string/share_url" />
     <item
         android:id="@+id/menu_desktop_site"
         android:checkable="true"
+        android:icon="@drawable/ic_desktop"
         android:title="@string/desktop_site" />
     <item
         android:id="@+id/menu_settings"
+        android:icon="@drawable/ic_settings"
         android:title="@string/settings_title" />
 </menu>

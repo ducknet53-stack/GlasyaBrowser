@@ -1,17 +1,23 @@
 <resources>
     <!-- Koyu tema: derin lacivert-siyah cam -->
-    <color name="window_background">#0B1020</color>
-    <color name="glass_bar_top">#2A3350</color>
-    <color name="glass_bar_bottom">#1B2238</color>
-    <color name="glass_stroke">#3A4358</color>
-    <color name="glass_search_bg">#232B45</color>
-    <color name="glass_button_top">#2A3350</color>
-    <color name="glass_button_bottom">#1E2539</color>
-    <color name="text_primary">#F2F4F8</color>
-    <color name="text_muted">#9AA3B8</color>
-    <color name="icon_tint">#C7CEE0</color>
+    <color name="window_background">#0A0F1E</color>
+    <color name="glass_bar_top">#262F4B</color>
+    <color name="glass_bar_bottom">#181F36</color>
+    <color name="glass_stroke">#38415E</color>
+    <color name="glass_search_bg">#202941</color>
+    <color name="glass_button_top">#262F4B</color>
+    <color name="glass_button_bottom">#1B2338</color>
+    <color name="glass_card_top">#232C47</color>
+    <color name="glass_card_bottom">#182036</color>
+    <color name="divider">#232C47</color>
+    <color name="text_primary">#F3F5FA</color>
+    <color name="text_muted">#98A2B8</color>
+    <color name="icon_tint">#C9D1E6</color>
     <color name="accent">#B3A5F2</color>
+    <color name="accent_soft">#2B2A55</color>
     <color name="lock_safe">#4ADE80</color>
     <color name="lock_warn">#FBBF24</color>
-    <color name="ic_launcher_background">#0B1020</color>
+    <color name="ic_launcher_background">#010010</color>
+    <color name="incognito_bg">#7C3AED</color>
+    <color name="incognito_text">#FFFFFF</color>
 </resources>
