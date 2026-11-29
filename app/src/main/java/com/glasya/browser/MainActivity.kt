@@ -205,10 +205,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            override fun onReceivedTitle(view: WebView, title: String) {
-                tab.title = title
-            }
-
             override fun shouldOverrideUrlLoading(
                 view: WebView,
                 request: WebResourceRequest
@@ -253,6 +249,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.webChromeClient = object : WebChromeClient() {
+            // onReceivedTitle WebChromeClient'a aittir (WebViewClient'da yoktur;
+            // yanlış yere yazılmıştı ve derlemeyi bozuyordu).
+            override fun onReceivedTitle(view: WebView, title: String) {
+                tab.title = title
+            }
+
             override fun onProgressChanged(view: WebView, newProgress: Int) {
                 if (view !== currentTab?.webView) return
                 binding.progressBar.progress = newProgress
