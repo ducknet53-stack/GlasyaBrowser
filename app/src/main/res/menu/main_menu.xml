@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_new_tab"
+        android:title="@string/new_tab" />
+    <item
+        android:id="@+id/menu_new_incognito"
+        android:title="@string/new_incognito_tab" />
+    <item
+        android:id="@+id/menu_bookmarks"
+        android:title="@string/bookmarks_title" />
+    <item
+        android:id="@+id/menu_history"
+        android:title="@string/history_title" />
+    <item
+        android:id="@+id/menu_downloads"
+        android:title="@string/downloads_title" />
+    <item
+        android:id="@+id/menu_copy_url"
+        android:title="@string/copy_url" />
+    <item
+        android:id="@+id/menu_share_url"
+        android:title="@string/share_url" />
+    <item
+        android:id="@+id/menu_desktop_site"
+        android:checkable="true"
+        android:title="@string/desktop_site" />
+    <item
+        android:id="@+id/menu_settings"
+        android:title="@string/settings_title" />
+</menu>

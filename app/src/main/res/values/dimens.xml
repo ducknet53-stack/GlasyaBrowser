@@ -1,0 +1,6 @@
+<resources>
+    <dimen name="toolbar_button">40dp</dimen>
+    <dimen name="address_height">44dp</dimen>
+    <dimen name="logo_text">44sp</dimen>
+    <dimen name="shortcut_height">48dp</dimen>
+</resources>

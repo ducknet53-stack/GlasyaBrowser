@@ -1,0 +1,120 @@
+# GLASYA BrowSer
+
+Android 4.1 (API 16) ve üzeri için Liquid Glass tasarımlı, gerçek Android tarayıcı — Galaxy S3 (4.1-4.3) dahil.
+Kotlin + Android WebView, paket adı `com.glasya.browser`.
+
+## Aşama 1 — olanlar
+
+- Proje mimarisi ve temel Android yapılandırması (minSdk 16, targetSdk 34, compileSdk 34)
+- WebView: JavaScript + DOM depolama açık, dosya erişimi kapalı, karışık içerik engelli (API 21+),
+  güvenli tarama açık (API 26+), sertifika hatası asla otomatik kabul edilmez
+- Ana sayfa: Glasya logosu, büyük arama çubuğu (Google araması), 4 kısayol
+  (Google, YouTube, Vikipedi, GitHub)
+- Adres çubuğu: URL yazma, alan adı yazınca `https://` ekleme, metin yazınca Google araması,
+  adrese dokununca otomatik seçim, HTTPS kilit / HTTP uyarı simgesi, yüklenme göstergesi
+- Geri / ileri / yenile / ana sayfa; telefonun geri tuşu önce WebView geçmişinde geri gider
+- Koyu / açık / sistem teması (AppCompat DayNight), Liquid Glass cam çubuk ve tuşlar
+
+## Aşama 2 — Liquid Glass + tema (tamamlandı)
+
+- Liquid Glass tasarım sistemi: tek şekil gradient cam çubuk/tuşlar
+  (layer-list girintisi yok — klavye projesindeki kesilme hatası tekrarlanmaz)
+- Koyu / açık / sistem teması, AppCompat DayNight ile (Material yok)
+- Yeni vektör ikonlar: yıldız, menü, durdur, kapat, yer imi
+  (hepsi `app:srcCompat` / `app:tint`, API 16 uyumlu)
+- Mor "GİZLİ SEKME" rozeti ve gizli sekme cam yüzeyi
+
+## Aşama 3 — Sekmeler, yer imleri, geçmiş, gizli mod (tamamlandı)
+
+- **Çoklu sekme:** her sekmenin kendi WebView'ı canlı tutulur (gizle/göster),
+  sekme sayacı rozeti, sekme değiştirici dialogu (başlık + URL, kapatma tuşu,
+  normal/gizli liste geçişi), yeni sekme (ana sayfa açar), sekme kapatma,
+  tümünü kapatma, mod başına en fazla 8 sekme. Kapatılan WebView düzgün yok edilir.
+- **Yer imleri:** SQLite (Room değil — Room minSdk 19 ister). Adres çubuğundaki
+  yıldızla ekle/çıkar, liste ekranı, düzenle (ad + URL), sil, dokununca aç,
+  ana sayfada ilk 5 yer imi.
+- **Geçmiş:** SQLite; normal sekmede sayfa bitince başlık + URL + zaman kaydedilir
+  (en fazla 500 kayıt, aynı URL tekrarlanmaz). Arama, tek kayıt silme,
+  tümünü temizleme, dokununca yeniden açma, ana sayfada son 5 ziyaret.
+- **Gizli mod:** normal sekmelerden ayrı liste, mor rozet + farklı görünüm,
+  geçmişe yazmaz, sekmeler yalnızca bellekte tutulur ve uygulama kapanınca
+  yok edilir. Not: WebView çerez deposu sistem genelinde paylaşılır; gizli mod
+  cihaz veya sunucu kayıtlarını ortadan kaldırdığını iddia etmez.
+
+## Aşama 4 — İndirme yöneticisi, gelişmiş ayarlar (tamamlandı)
+
+- **İndirmeler:** WebView DownloadListener + sistem DownloadManager.
+  İndirme listesi (dosya adı, boyut, DownloadManager'dan canlı durum),
+  iptal, indirilen dosyayı açma (API 24+ FileProvider, altı Uri.fromFile),
+  paylaşma. Depolama izni yalnızca API 23-28'de istenir (API 29+ gerekmez).
+  Tehlikeli dosya otomatik çalıştırılmaz, yalnızca indirilir.
+- **Ayarlar (SharedPreferences, kalıcı):** koyu/açık/sistem teması,
+  varsayılan arama motoru (Google / DuckDuckGo / Bing — adres çubuğu ve
+  ana sayfa araması bunu kullanır), yazı boyutu (%50-%200, tüm sekmelere
+  uygulanır), masaüstü sitesi isteği (user-agent değişimi + sayfayı yeniler),
+  geçmiş / çerez / önbellek / site verisi temizleme, Hakkında (sürüm bilgisi).
+- **Ana sayfa yükseltmesi:** kısayollar düzenlenebilir (ekle/düzenle/sil,
+  uzun basınca dialog, SQLite'da kalıcı), son ziyaretler ve yer imleri listesi.
+- **Adres çubuğu:** URL kopyalama ve paylaşma (menüden, gerçek intent),
+  yenile yanında durdurma tuşu (yüklenirken etkin).
+
+## Bilinen sınırlamalar (dürüst notlar)
+
+- **Tema değişince açık sekmeler kapanır:** tema değişimi activity'yi yeniden
+  oluşturur ve WebView'lar (eski activity context'ine bağlı oldukları için)
+  güvenle taşınamaz; bu yüzden sekmeler sıfırlanır. Yer imleri, geçmiş,
+  kısayollar ve indirme kayıtları etkilenmez (SQLite'dalar).
+- **Gizli mod çerezleri:** WebView çerez deposu tüm sekmelerce paylaşılır;
+  gizli sekme geçmiş/yerel kayıt tutmaz ama çerez izolasyonu tam değildir.
+- **Gerçek cihaz testi yapılmadı:** Android 7.1.2 / Galaxy S3 uyumluluğu kod
+  düzeyinde korundu (tüm API 16 üstü çağrılar SDK_INT korumalı), ancak
+  gerçek S3 cihazında test edilmeden tam uyumluluk iddia edilmez.
+
+## Aşama 5 — henüz yapılmadı
+
+- Hata testleri, eski Android uyumluluk kontrolleri (gerçek cihaz),
+  performans optimizasyonu, bellek sızıntısı denetimi.
+- Otomatik test / lint çalıştırması (bu makinede Android SDK yok).
+
+## Kurulum — repo oluşturma ve push
+
+1. GitHub'da `ducknet53-stack` hesabında `GlasyaBrowser` adında boş bir repo aç.
+2. Bu klasördeki tüm dosyaları `main` dalına push et.
+   - `gradle-wrapper.jar` bilerek yok: ikili dosya push'ta reddediliyor; workflow
+     `setup-gradle` ile Gradle 8.7 kurduğu için jar gerekmiyor (klavye projesinde de böyle).
+3. **Workflow dosyası API ile push edilemez** (GitHub App'in Workflows izni yok, 403 verir —
+   klavye projesinde de aynısı oldu). GitHub web arayüzünden repo içinde
+   `Add file → Create new file` ile `.github/workflows/android-apk.yml` dosyasını aç
+   ve `workflow/android-apk.yml` dosyasının içeriğini yapıştırıp kaydet.
+   Klavye projesinde kullanıcı bunu web editörden yapmıştı (commit 4a6e23e).
+4. Push sonrası Actions sekmesinde "Glasya BrowSer APK" çalışır; bitince
+   **Artifacts** bölümünden `glasya-browser-debug` APK'sını indir.
+
+## Derleme tarifi (klavye projesinden kanıtlanmış)
+
+- JDK 17 (Temurin), Gradle 8.7 (`gradle/actions/setup-gradle@v3`)
+- `setup-android` adımı yok: `ubuntu-latest` imajında Android SDK zaten kurulu,
+  o adım klavye projesinde Run #1'de hata vermişti.
+- AGP 8.5.2, Kotlin 1.9.24, `gradle assembleDebug`.
+- Bağımlılıklar: yalnızca `androidx.core:core-ktx:1.3.2` ve
+  `androidx.appcompat:appcompat:1.3.1` (API 16 uyumlu son sürümler).
+  Room ve Material bilinçli olarak YOKTUR.
+
+## Doğrulama durumu (yerel)
+
+- Tüm Kotlin dosyalarında parantez dengesi ve tüm XML dosyalarının
+  well-formed olduğu kontrol edildi.
+- Tüm `R.*` referansları (string/drawable/color/dimen/id/layout/menu/xml)
+  ve view-binding alanları, tanımlı kaynaklarla çapraz kontrol edildi — eksik yok.
+- `android:src` / `android:tint` ve layer-list girintisi yok.
+- **Gradle derlemesi bu makinede yapılamadı: Android SDK ve Java kurulu değil.**
+  İlk derleme GitHub Actions'ta doğrulanmalı.
+- Cihazda test edilmedi; APK kurulunca test listesi (Aşama 1'dekine ek):
+  1. Sekme sayacına dokun → dialog açılır, yeni sekme açılır, kapatılır.
+  2. Yıldızla yer imi ekle → menüden Yer imleri → aç/düzenle/sil.
+  3. Birkaç site gez → Geçmişte görünür, arama çalışır, temizlenir.
+  4. Yeni gizli sekme → mor rozet görünür, gezilen site geçmişe yazılmaz.
+  5. Bir dosya bağlantısına dokun → indirme başlar, İndirmeler'de görünür.
+  6. Ayarlar → tema değiştir, arama motoru DuckDuckGo yap, yazı boyutunu büyüt,
+     masaüstü sitesini aç → hepsi yürürlüğe girer.
+  7. Kısayola uzun bas → düzenle/sil; + ile yeni kısayol ekle.
