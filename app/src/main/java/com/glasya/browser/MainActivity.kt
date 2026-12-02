@@ -111,6 +111,24 @@ class MainActivity : AppCompatActivity() {
         setupToolbar()
         setupHome()
         newTab(incognito = false)
+        // Dışarıdan gelen link (varsayılan tarayıcı olarak açıldıysa).
+        handleIncomingIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncomingIntent(intent)
+    }
+
+    // Dışarıdan gelen http/https linklerini karşıla (varsayılan
+    // tarayıcı). Yalnızca http(s) kabul edilir; başka scheme'ler
+    // yok sayılır. Mevcut sekmede açılır, yeni sekme açılmaz.
+    private fun handleIncomingIntent(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        val url = intent.dataString ?: return
+        if (!(url.startsWith("http://") || url.startsWith("https://"))) return
+        openUrl(url)
     }
 
     override fun onResume() {
