@@ -1,7 +1,5 @@
 <resources>
     <string name="app_name">Glasya BrowSer</string>
-    <string name="logo_name">Glasya</string>
-    <string name="logo_sub">BrowSer</string>
     <string name="address_hint">Ara veya adres yazın</string>
     <string name="search_hint">Google\'da ara veya adres yazın</string>
     <string name="home">Ana sayfa</string>
@@ -20,7 +18,6 @@
     <string name="shortcut_youtube">YouTube</string>
     <string name="shortcut_wikipedia">Vikipedi</string>
     <string name="shortcut_github">GitHub</string>
-    <string name="shortcuts_title">Kısayollar</string>
     <string name="recent_title">Son ziyaretler</string>
     <string name="add_shortcut">Kısayol ekle</string>
     <string name="edit_shortcut">Kısayolu düzenle</string>

@@ -15,6 +15,8 @@ import android.net.http.SslError
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.MenuItem
@@ -33,6 +35,7 @@ import android.widget.BaseAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.PopupMenu
@@ -73,6 +76,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var db: BrowserDatabase
     private lateinit var settings: SettingsStore
+    private lateinit var faviconStore: FaviconStore
 
     private val normalTabs = ArrayList<BrowserTab>()
     private val incognitoTabs = ArrayList<BrowserTab>()
@@ -107,6 +111,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         db = BrowserDatabase(this)
+        faviconStore = FaviconStore(this)
 
         setupToolbar()
         setupHome()
@@ -434,6 +439,8 @@ class MainActivity : AppCompatActivity() {
                 val tab = list()[position]
                 val titleView = row.findViewById<TextView>(R.id.tabTitle)
                 val urlView = row.findViewById<TextView>(R.id.tabUrl)
+                val favView = row.findViewById<ImageView>(R.id.tabFavicon)
+                val modeIcon = row.findViewById<ImageView>(R.id.tabModeIcon)
                 val closeBtn = row.findViewById<ImageButton>(R.id.tabClose)
                 titleView.text = if (tab.isHome) {
                     getString(R.string.new_tab_title)
@@ -443,7 +450,36 @@ class MainActivity : AppCompatActivity() {
                     tab.title
                 }
                 urlView.text = if (tab.isHome) "" else tab.url
-                if (tab === currentTab) {
+                // Favicon: ana sayfada ev simgesi, sayfada WebView favicon'u,
+                // yoksa küre. Bitmap'e tint uygulanmaz, vektöre uygulanır.
+                val favicon = tab.webView.favicon
+                if (tab.isHome) {
+                    favView.setImageResource(R.drawable.ic_home)
+                    favView.imageTintList = ColorStateList.valueOf(
+                        ContextCompat.getColor(this@MainActivity, R.color.accent)
+                    )
+                } else if (favicon != null) {
+                    favView.setImageBitmap(favicon)
+                    favView.imageTintList = null
+                } else {
+                    favView.setImageResource(R.drawable.ic_globe)
+                    favView.imageTintList = ColorStateList.valueOf(
+                        ContextCompat.getColor(this@MainActivity, R.color.icon_tint)
+                    )
+                }
+                modeIcon.visibility = if (tab.incognito) View.VISIBLE else View.GONE
+                // Kart arka planı: aktif sekme vurgu çerçevesi, gizli sekme mor cam.
+                val active = tab === currentTab
+                row.background = ContextCompat.getDrawable(
+                    this@MainActivity,
+                    when {
+                        active && tab.incognito -> R.drawable.glass_card_incognito_active
+                        active -> R.drawable.glass_card_active
+                        tab.incognito -> R.drawable.glass_card_incognito
+                        else -> R.drawable.glass_card
+                    }
+                )
+                if (active) {
                     titleView.setTextColor(
                         ContextCompat.getColor(this@MainActivity, R.color.accent)
                     )
@@ -671,13 +707,15 @@ class MainActivity : AppCompatActivity() {
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density + 0.5f).toInt()
 
+    /** Kısayollar: satırda 4 hücre, her hücrede cam simge karesi + site adı. */
     private fun refreshShortcuts() {
         val container = binding.shortcutContainer
         container.removeAllViews()
         val shortcuts = db.getShortcuts()
+        val columns = 4
         var row: LinearLayout? = null
         for ((index, shortcut) in shortcuts.withIndex()) {
-            if (index % 2 == 0) {
+            if (index % columns == 0) {
                 row = LinearLayout(this)
                 row.orientation = LinearLayout.HORIZONTAL
                 row.layoutParams = LinearLayout.LayoutParams(
@@ -686,33 +724,91 @@ class MainActivity : AppCompatActivity() {
                 )
                 container.addView(row)
             }
-            val button = Button(this)
-            val params = LinearLayout.LayoutParams(
-                0, resources.getDimensionPixelSize(R.dimen.shortcut_height)
+            val cell = LinearLayout(this)
+            cell.orientation = LinearLayout.VERTICAL
+            cell.gravity = Gravity.CENTER_HORIZONTAL
+            val cellParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            params.weight = 1f
-            if (index % 2 == 0) params.marginEnd = dp(6) else params.marginStart = dp(6)
-            button.layoutParams = params
-            button.background = ContextCompat.getDrawable(this, R.drawable.glass_button)
-            button.text = shortcut.title
-            button.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
-            button.setOnClickListener { openUrl(shortcut.url) }
-            button.setOnLongClickListener {
+            cellParams.weight = 1f
+            cell.layoutParams = cellParams
+            cell.setPadding(dp(2), dp(4), dp(2), dp(4))
+            // Dokunma geri bildirimi (dalgalanma) — API 16 uyumlu.
+            val ripple = TypedValue()
+            theme.resolveAttribute(
+                android.R.attr.selectableItemBackground, ripple, true
+            )
+            cell.setBackgroundResource(ripple.resourceId)
+            cell.isClickable = true
+
+            val icon = ImageView(this)
+            val iconParams = LinearLayout.LayoutParams(dp(56), dp(56))
+            icon.layoutParams = iconParams
+            icon.background = ContextCompat.getDrawable(this, R.drawable.glass_shortcut)
+            icon.setPadding(dp(8), dp(8), dp(8), dp(8))
+            icon.scaleType = ImageView.ScaleType.FIT_CENTER
+            icon.contentDescription = shortcut.title
+            setShortcutIcon(icon, shortcut)
+            cell.addView(icon)
+
+            val label = TextView(this)
+            label.text = shortcut.title
+            label.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
+            label.textSize = 12f
+            label.gravity = Gravity.CENTER
+            label.maxLines = 1
+            label.ellipsize = android.text.TextUtils.TruncateAt.END
+            val labelParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            labelParams.topMargin = dp(6)
+            label.layoutParams = labelParams
+            cell.addView(label)
+
+            cell.setOnClickListener { openUrl(shortcut.url) }
+            cell.setOnLongClickListener {
                 showShortcutDialog(shortcut)
                 true
             }
-            row?.addView(button)
+            row?.addView(cell)
         }
-        if (shortcuts.size % 2 == 1) {
-            // Son satır tek kaldıysa denge için boş görünüm ekle.
-            val spacer = View(this)
-            val params = LinearLayout.LayoutParams(
-                0, resources.getDimensionPixelSize(R.dimen.shortcut_height)
-            )
-            params.weight = 1f
-            params.marginStart = dp(6)
-            spacer.layoutParams = params
-            row?.addView(spacer)
+        val remainder = shortcuts.size % columns
+        if (shortcuts.isNotEmpty() && remainder != 0) {
+            // Son satırı dengelemek için boş hücreler ekle.
+            for (i in remainder until columns) {
+                val spacer = View(this)
+                val params = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                params.weight = 1f
+                spacer.layoutParams = params
+                row?.addView(spacer)
+            }
+        }
+    }
+
+    /** Kısayol simgesi: paketlenmiş marka logosu > indirilmiş favicon > küre. */
+    private fun setShortcutIcon(icon: ImageView, shortcut: BrowserDatabase.Entry) {
+        val host = FaviconStore.hostOf(shortcut.url)
+        val bundled = FaviconStore.bundledIconRes(host)
+        if (bundled != null) {
+            icon.setImageResource(bundled)
+            icon.imageTintList = null
+            return
+        }
+        val cached = faviconStore.cachedIcon(shortcut.id)
+        if (cached != null) {
+            icon.setImageBitmap(cached)
+            icon.imageTintList = null
+            return
+        }
+        icon.setImageResource(R.drawable.ic_globe)
+        icon.imageTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(this, R.color.icon_tint)
+        )
+        faviconStore.ensureIcon(shortcut.id, shortcut.url) {
+            if (!isFinishing) refreshShortcuts()
         }
     }
 
@@ -760,14 +856,28 @@ class MainActivity : AppCompatActivity() {
                 if (!url.startsWith("http://") && !url.startsWith("https://")) {
                     url = "https://$url"
                 }
-                if (existing == null) db.addShortcut(title, url)
-                else db.updateShortcut(existing.id, title, url)
+                if (existing == null) {
+                    val id = db.addShortcut(title, url)
+                    if (id > 0) {
+                        faviconStore.ensureIcon(id, url) {
+                            if (!isFinishing) refreshShortcuts()
+                        }
+                    }
+                } else {
+                    db.updateShortcut(existing.id, title, url)
+                    // Adres değişmiş olabilir: eski favicon'u at, yenisini indir.
+                    faviconStore.invalidate(existing.id)
+                    faviconStore.ensureIcon(existing.id, url) {
+                        if (!isFinishing) refreshShortcuts()
+                    }
+                }
                 refreshShortcuts()
             }
             .setNegativeButton(android.R.string.cancel, null)
         if (existing != null) {
             builder.setNeutralButton(R.string.delete) { _, _ ->
                 db.deleteShortcut(existing.id)
+                faviconStore.deleteIcon(existing.id)
                 refreshShortcuts()
             }
         }

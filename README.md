@@ -158,3 +158,43 @@ anahtarları aynı kaldı.
   link temiz (710 KB APK iskeleti, yeni kaynaklar içinde);
   kotlinc 1.9.24 ile 0 hata (yalnızca eski uyarılar). Tam
   `gradle assembleDebug` GitHub Actions'ta doğrulanmalı.
+
+## Aşama 6 — Ana sayfa ve sekme deneyimi (2026-12-03, yalnızca kalite)
+
+Yeni tarayıcı özelliği eklenmedi; mevcut deneyimin görsel kalitesi ve
+kullanılabilirliği yükseltildi. Veritabanı şeması değişmedi, mevcut veri
+silinmedi/sıfırlanmadı.
+
+- **Kısayollar:** Satırda 4 hücre — 56dp cam simge karesi + altında site
+  adı (12sp, tek satır, kısaltmalı). Varsayılan siteler gerçek marka
+  logolarıyla: Google (resmî "G"), YouTube, Vikipedi (puzzle küre),
+  GitHub (mark, beyaz zeminli) — hepsi 5 yoğunlukta PNG olarak
+  paketlendi (`drawable-*/fav_google|fav_youtube|fav_wikipedia|fav_github`).
+  Ekleme / düzenleme / silme aynen çalışır; dokununca site açılır,
+  uzun basınca düzenleme dialogu açılır.
+- **Otomatik favicon:** Kullanıcı kısayolu eklendiğinde (ve ana sayfa
+  yenilenirken önbellekte yoksa) favicon arka planda indirilir:
+  önce `https://<host>/favicon.ico`, olmazsa Google s2 servisi
+  (`.../s2/favicons?domain=<host>&sz=128`, PNG döner). Önbellek
+  uygulamanın iç dosyalarında (`filesDir/favicons/favicon_<id>.png`),
+  bellekte de tutulur; bulunamazsa veya ağ yoksa şık küre simgesi
+  (`ic_globe`) gösterilir. UI iş parçacığı asla ağa dokunmaz.
+- **Sekme değiştirici:** Yeni sekme tuşu en üstte belirgin; kartlarda
+  sayfa favicon'u (`WebView.getFavicon()`, yoksa küre), başlık, adres
+  ve 48dp kapatma tuşu var. Aktif sekme 2dp vurgu çerçevesiyle,
+  gizli sekmeler mor cam kart + ay rozetiyle ayrılır. Liste 220dp,
+  hafif solma animasyonu (180 ms, `layoutAnimation`), küçük ekranda
+  taşmaz. 8 sekme sınırı ve tüm sekme mantığı aynen korundu.
+- **Ana sayfa:** Logo tek başına üstte (132dp); "Glasya / BrowSer"
+  yazıları ve "Kısayollar" başlığı kaldırıldı — gereksiz metin yok.
+  Arama hapı ile kısayollar arası 24dp dengeli boşluk. Son ziyaretler
+  ve yer imleri listeleri aynen duruyor.
+- **Teknik:** Yeni bağımlılık yok, `FaviconStore.kt` (178 satır) eklendi;
+  `MainActivity.kt` içinde kısayol ızgarası ve sekme kartı mantığı
+  güncellendi. `BrowserDatabase` hiç değişmedi.
+- **Yerel doğrulama:** Tüm XML well-formed; `R.*`, `R.id` ve binding
+  referansları çapraz kontrol edildi (eksik yok); aapt2 compile +
+  link temiz (1,7 MB APK iskeleti, yeni kaynaklar içinde); kotlinc
+  1.9.24 ile 0 hata (yalnızca eski deprecation uyarıları). Tam
+  `gradle assembleDebug` GitHub Actions'ta doğrulanmalı. Gerçek
+  cihazda görsel test yapılmadı.

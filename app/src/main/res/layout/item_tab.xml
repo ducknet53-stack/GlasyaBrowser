@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sekme satırı: cam kart, başlık + adres kısaltmalı, 48dp kapatma tuşu.
+<!-- Sekme kartı: favicon karesi + başlık + adres + gizli rozeti + 48dp kapatma.
+     Kart arka planı Kotlin'de duruma göre değişir (aktif / gizli / normal).
      Tüm ID'ler ve view tipleri eskisiyle aynı — Kotlin kodu değişmedi. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -17,9 +18,21 @@
     android:paddingEnd="4dp"
     android:paddingBottom="10dp">
 
+    <ImageView
+        android:id="@+id/tabFavicon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/glass_shortcut"
+        android:contentDescription="@string/tabs"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_globe"
+        app:tint="@color/icon_tint" />
+
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -44,6 +57,16 @@
             android:textSize="13sp" />
 
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/tabModeIcon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@string/incognito_on"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_moon"
+        app:tint="@color/accent" />
 
     <ImageButton
         android:id="@+id/tabClose"

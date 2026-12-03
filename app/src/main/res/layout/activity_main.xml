@@ -145,29 +145,11 @@
                     android:scaleType="fitCenter"
                     app:srcCompat="@drawable/glasya_logo" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/logo_name"
-                    android:textColor="@color/accent"
-                    android:textSize="@dimen/logo_text"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginBottom="32dp"
-                    android:text="@string/logo_sub"
-                    android:textColor="@color/text_muted"
-                    android:textSize="15sp" />
-
                 <!-- Büyük arama alanı: simge + metin, tek cam hap -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/address_height"
+                    android:layout_marginTop="28dp"
                     android:background="@drawable/glass_search"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -200,20 +182,11 @@
 
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
-                    android:text="@string/shortcuts_title"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
                 <LinearLayout
                     android:id="@+id/shortcutContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="24dp"
                     android:orientation="vertical" />
 
                 <Button

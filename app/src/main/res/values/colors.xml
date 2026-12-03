@@ -19,5 +19,7 @@
     <color name="lock_warn">#C77414</color>
     <color name="ic_launcher_background">#010010</color>
     <color name="incognito_bg">#7C3AED</color>
+    <color name="incognito_card_top">#F2ECFF</color>
+    <color name="incognito_card_bottom">#E6DCFF</color>
     <color name="incognito_text">#FFFFFF</color>
 </resources>
